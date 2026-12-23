@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | {{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<main class="desktop">
+  <section class="window" aria-label="{{ page.title }}">
+    <header class="titlebar">
+      <span class="titlebar-text">Inside the Model — lekcje AI</span>
+      <span class="titlebar-buttons" aria-hidden="true"><span>_</span><span>▢</span><span>×</span></span>
+    </header>
+    <nav class="menubar" aria-label="Menu">
+      <a href="{{ '/' | relative_url }}"><u>P</u>lik</a>
+      <a href="{{ '/' | relative_url }}"><u>W</u>idok</a>
+      <a href="{{ '/feed.xml' | relative_url }}"><u>R</u>SS</a>
+    </nav>
+    <div class="window-body">
+      {{ content }}
+    </div>
+    <footer class="statusbar">
+      <span>{{ site.posts | size }} lekcji</span>
+      <span>Gotowy</span>
+    </footer>
+  </section>
+</main>
+<footer class="taskbar">
+  <a class="start-button" href="{{ '/' | relative_url }}">🪟 <b>Start</b></a>
+  <span class="task-button">Inside the Model</span>
+  <span class="clock" id="clock">--:--</span>
+</footer>
+<script>
+function tick(){var d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>

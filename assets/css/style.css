@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;background:#008080;font-family:Tahoma,"MS Sans Serif",Verdana,sans-serif;color:#000;font-size:16px;padding-bottom:52px}
+.desktop{max-width:920px;margin:0 auto;padding:18px 12px 24px}
+.window{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:2px 2px 0 #000}
+.titlebar{background:#000080;color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.titlebar-buttons span{display:inline-block;background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;padding:0 6px;margin-left:2px;font-size:13px;line-height:1.4}
+.menubar{padding:5px 10px;border-bottom:1px solid #808080;display:flex;gap:18px}
+.menubar a{color:#000;text-decoration:none}
+.menubar a:hover{text-decoration:underline}
+.window-body{padding:18px}
+h1{font-size:28px;margin:0 0 8px}
+.lead{margin:0 0 16px;max-width:65ch}
+.file-list{background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040}
+.file-row{display:flex;gap:10px;padding:10px 12px;color:#000;text-decoration:none;border-top:1px dotted #808080}
+.file-row:first-child{border-top:none}
+.file-row:hover,.file-row:focus{background:#000080;color:#fff;outline:none}
+.file-row.selected{background:#000080;color:#fff}
+.file-row.selected:hover{background:#0000a0}
+.file-icon{font-size:20px;line-height:1.2}
+.file-main{display:flex;flex-direction:column}
+.file-title{font-weight:bold}
+.file-meta{font-size:13px;opacity:.75}
+.statusbar{border-top:1px solid #808080;padding:4px 10px;font-size:13px;display:flex;justify-content:space-between}
+.crumb{margin:0 0 12px}
+.crumb a{color:#000080}
+.lesson{background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040;padding:22px;line-height:1.65}
+.lesson h1{font-size:26px;line-height:1.25}
+.lesson h2{font-size:20px;margin-top:28px}
+.lesson-meta{color:#555;font-size:13px;margin:0 0 6px}
+.lesson code{font-family:"Courier New",monospace;background:#eee;padding:1px 4px}
+.lesson pre{background:#000;color:#33ff66;padding:14px;overflow-x:auto;border:2px solid;border-color:#404040 #fff #fff #404040}
+.lesson pre code{background:none;color:inherit;padding:0}
+.lesson a{color:#000080}
+.lesson blockquote{border-left:4px solid #000080;margin-left:0;padding-left:14px;color:#333}
+.lesson-nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{background:#c0c0c0;color:#000;text-decoration:none;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:5px 16px}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.taskbar{position:fixed;left:0;right:0;bottom:0;background:#c0c0c0;border-top:2px solid #fff;padding:5px 8px;display:flex;align-items:center;gap:8px;z-index:10}
+.start-button{color:#000;text-decoration:none;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:4px 14px}
+.task-button{border:2px solid;border-color:#404040 #fff #fff #404040;background:#dfdfdf;padding:4px 12px;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{margin-left:auto;border:1px solid;border-color:#808080 #fff #fff #808080;padding:4px 12px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.desktop{padding:8px 6px 16px}.window-body{padding:12px}.lesson{padding:14px}h1{font-size:23px}.lesson h1{font-size:21px}.task-button{display:none}}

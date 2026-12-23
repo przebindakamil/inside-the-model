@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<h1>Inside the Model</h1>
+<p class="lead">Codzienne lekcje o technicznym działaniu AI. Jeden mechanizm dziennie, z eksperymentem do wykonania samemu i pułapką na końcu.</p>
+<div class="file-list">
+{% for post in site.posts %}
+  <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}">
+    <span class="file-icon" aria-hidden="true">📄</span>
+    <span class="file-main">
+      <span class="file-title">{{ post.lekcja_nr | prepend: '0' | slice: -2, 2 }}. {{ post.title }}</span>
+      <span class="file-meta">{{ post.date | date: "%d.%m.%Y" }} · {{ post.categories | join: ", " }}</span>
+    </span>
+  </a>
+{% endfor %}
+</div>

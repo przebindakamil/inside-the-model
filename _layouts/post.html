@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<p class="crumb"><a href="{{ '/' | relative_url }}">← Wszystkie lekcje</a></p>
+<article class="lesson">
+  <p class="lesson-meta">Lekcja {{ page.lekcja_nr }} · {{ page.date | date: "%d.%m.%Y" }} · {{ page.categories | join: ", " }}</p>
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+</article>
+<nav class="lesson-nav">
+  {% if page.previous %}<a class="btn" href="{{ page.previous.url | relative_url }}">← Poprzednia</a>{% endif %}
+  {% if page.next %}<a class="btn" href="{{ page.next.url | relative_url }}">Następna →</a>{% endif %}
+</nav>
