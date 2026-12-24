@@ -15,9 +15,15 @@
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#008080">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"{% if page.layout == 'post' %}Article{% else %}WebSite{% endif %}","name":{{ site.title | jsonify }},"headline":{{ page.title | jsonify }},"description":{{ site.description | jsonify }},"url":"{{ page.url | absolute_url }}","inLanguage":"pl"{% if page.layout == 'post' %},"datePublished":"{{ page.date | date_to_xmlschema }}"{% endif %}}
+</script>
 </head>
 <body>
-<main class="desktop">
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
+<main class="desktop" id="tresc">
   <section class="window" aria-label="{{ page.title }}">
     <header class="titlebar">
       <span class="titlebar-text">Inside the Model — lekcje AI</span>
@@ -27,6 +33,7 @@
       <a href="{{ '/' | relative_url }}"><u>P</u>lik</a>
       <a href="{{ '/' | relative_url }}"><u>W</u>idok</a>
       <a href="{{ '/feed.xml' | relative_url }}"><u>R</u>SS</a>
+      <a href="{{ '/o-projekcie/' | relative_url }}"><u>O</u> projekcie</a>
     </nav>
     <div class="window-body">
       {{ content }}

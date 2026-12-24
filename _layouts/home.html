@@ -3,9 +3,20 @@ layout: default
 ---
 <h1>Inside the Model</h1>
 <p class="lead">Codzienne lekcje o technicznym działaniu AI. Jeden mechanizm dziennie, z eksperymentem do wykonania samemu i pułapką na końcu.</p>
-<div class="file-list">
+<div class="toolbar" role="search">
+  <label for="szukaj">Szukaj:</label>
+  <input id="szukaj" type="search" placeholder="np. embeddingi, uwaga, cache" autocomplete="off">
+  <label for="kategoria">Kategoria:</label>
+  <select id="kategoria">
+    <option value="">Wszystkie</option>
+    {% assign cats = site.categories | sort %}
+    {% for cat in cats %}<option value="{{ cat[0] | downcase }}">{{ cat[0] }}</option>{% endfor %}
+  </select>
+</div>
+<p class="filter-status" id="filter-status" aria-live="polite"></p>
+<div class="file-list" id="lista-lekcji">
 {% for post in site.posts %}
-  <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}">
+  <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}" data-title="{{ post.title | downcase }}" data-category="{{ post.categories | join: ', ' | downcase }}">
     <span class="file-icon" aria-hidden="true">📄</span>
     <span class="file-main">
       <span class="file-title">{{ post.lekcja_nr | prepend: '0' | slice: -2, 2 }}. {{ post.title }}</span>
@@ -14,3 +25,11 @@ layout: default
   </a>
 {% endfor %}
 </div>
+
+<script>
+(function(){
+  var q=document.getElementById('szukaj'),c=document.getElementById('kategoria'),rows=[].slice.call(document.querySelectorAll('.file-row')),st=document.getElementById('filter-status');
+  function filtruj(){var s=q.value.trim().toLowerCase(),k=c.value,n=0;rows.forEach(function(r){var ok=(!s||r.dataset.title.indexOf(s)>-1)&&(!k||r.dataset.category.indexOf(k)>-1);r.style.display=ok?'':'none';if(ok)n++;});st.textContent=(s||k)?('Znaleziono lekcji: '+n):'';}
+  q.addEventListener('input',filtruj);c.addEventListener('change',filtruj);
+})();
+</script>

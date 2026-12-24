@@ -40,3 +40,17 @@ h1{font-size:28px;margin:0 0 8px}
 .task-button{border:2px solid;border-color:#404040 #fff #fff #404040;background:#dfdfdf;padding:4px 12px;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clock{margin-left:auto;border:1px solid;border-color:#808080 #fff #fff #808080;padding:4px 12px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.desktop{padding:8px 6px 16px}.window-body{padding:12px}.lesson{padding:14px}h1{font-size:23px}.lesson h1{font-size:21px}.task-button{display:none}}
+
+.skip-link{position:absolute;left:-9999px;top:0;background:#000080;color:#fff;padding:8px 14px;z-index:20}
+.skip-link:focus{left:8px;top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.toolbar input,.toolbar select{font:inherit;padding:5px 8px;background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040;min-height:38px}
+.toolbar input{flex:1 1 220px}
+.filter-status{min-height:1.2em;margin:0 0 8px;font-size:13px;color:#333}
+.toc{background:#ece9d8;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:10px 14px;margin:14px 0}
+.toc ul{margin:6px 0 0;padding-left:20px}
+.copy-btn{font:inherit;font-size:13px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:3px 12px;margin:10px 0 4px;cursor:pointer}
+.copy-btn:active{border-color:#404040 #fff #fff #404040}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff;padding:0}.taskbar,.menubar,.titlebar-buttons,.lesson-nav,.crumb,.copy-btn{display:none}.window{border:none;box-shadow:none}.lesson{border:none}}
