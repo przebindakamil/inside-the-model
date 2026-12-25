@@ -8,9 +8,9 @@ layout: default
   <nav class="toc" id="toc" aria-label="Spis treści" hidden><b>Spis treści</b><ul></ul></nav>
   {{ content }}
 </article>
-<nav class="lesson-nav">
-  {% if page.previous %}<a class="btn" href="{{ page.previous.url | relative_url }}">← Poprzednia</a>{% endif %}
-  {% if page.next %}<a class="btn" href="{{ page.next.url | relative_url }}">Następna →</a>{% endif %}
+<nav class="lesson-nav" aria-label="Nawigacja między lekcjami">
+  {% if page.previous %}<a class="btn lesson-nav-link" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="lesson-nav-dir">← Poprzednia lekcja {{ page.previous.lekcja_nr }}</span><span class="lesson-nav-title">{{ page.previous.title }}</span></a>{% endif %}
+  {% if page.next %}<a class="btn lesson-nav-link lesson-nav-next" rel="next" href="{{ page.next.url | relative_url }}"><span class="lesson-nav-dir">Następna lekcja {{ page.next.lekcja_nr }} →</span><span class="lesson-nav-title">{{ page.next.title }}</span></a>{% endif %}
 </nav>
 
 <script>

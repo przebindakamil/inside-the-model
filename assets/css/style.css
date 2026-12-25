@@ -32,7 +32,12 @@ h1{font-size:28px;margin:0 0 8px}
 .lesson pre code{background:none;color:inherit;padding:0}
 .lesson a{color:#000080}
 .lesson blockquote{border-left:4px solid #000080;margin-left:0;padding-left:14px;color:#333}
-.lesson-nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.lesson-nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:space-between}
+.lesson-nav-link{display:flex;flex-direction:column;gap:2px;flex:1 1 240px;max-width:calc(50% - 5px)}
+.lesson-nav-next{margin-left:auto;text-align:right}
+.lesson-nav-dir{font-size:13px;color:#333}
+.lesson-nav-title{font-weight:bold;line-height:1.35}
+@media(max-width:600px){.lesson-nav-link{max-width:none;flex-basis:100%}}
 .btn{background:#c0c0c0;color:#000;text-decoration:none;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:5px 16px}
 .btn:active{border-color:#404040 #fff #fff #404040}
 .taskbar{position:fixed;left:0;right:0;bottom:0;background:#c0c0c0;border-top:2px solid #fff;padding:5px 8px;display:flex;align-items:center;gap:8px;z-index:10}
