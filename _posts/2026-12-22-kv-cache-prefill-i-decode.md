@@ -6,8 +6,6 @@ categories: [Wnioskowanie i generowanie]
 lekcja_nr: 5
 ---
 
-# KV cache: dlaczego generowanie jest sekwencyjne, a długi kontekst kosztuje pamięć
-
 Po co to rozumieć: bo KV cache łączy wczorajszą uwagę z praktyką — wyjaśnia, dlaczego pierwszy token czasem przychodzi późno, potem tekst „leci” w streamingu, a długi kontekst i wielu użytkowników naraz zjadają pamięć GPU.
 
 ## Jak to działa pod spodem

@@ -6,8 +6,6 @@ categories: [Architektura modeli]
 lekcja_nr: 4
 ---
 
-# Uwaga (attention): jak transformer patrzy na cały kontekst naraz
-
 Po co to rozumieć: bo uwaga to mechanizm, który rozwiązał główny problem wczorajszego bigramu — kontekst ograniczony do jednego poprzedniego tokenu — i to ona stoi za transformatorami, czyli architekturą praktycznie wszystkich dzisiejszych LLM-ów.
 
 ## Jak to działa pod spodem

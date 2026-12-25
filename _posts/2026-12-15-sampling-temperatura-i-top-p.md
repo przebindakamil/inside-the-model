@@ -6,8 +6,6 @@ categories: [Wnioskowanie i generowanie]
 lekcja_nr: 2
 ---
 
-# Sampling: temperatura i top-p, czyli kto naprawdę wybiera następny token
-
 Po co to rozumieć: bo „kreatywność" modelu nie jest cechą jego charakteru, tylko ustawieniem losowania — a od tego ustawienia zależy, czy ta sama prośba da powtarzalną odpowiedź, czy za każdym razem inną.
 
 ## Jak to działa pod spodem

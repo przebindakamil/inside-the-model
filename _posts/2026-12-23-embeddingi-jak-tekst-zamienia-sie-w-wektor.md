@@ -6,8 +6,6 @@ categories: [Embeddingi i wyszukiwanie]
 lekcja_nr: 6
 ---
 
-# Embeddingi: jak tekst zamienia się w wektor i co znaczy „podobne znaczenie”
-
 Po co to rozumieć: bo embeddingi to fundament wyszukiwania semantycznego i RAG — a ich zrozumienie wyjaśnia, dlaczego system czasem znajduje dokument o tym samym znaczeniu innymi słowami, a czasem zwraca coś „podobnego”, ale bezużytecznego.
 
 ## Jak to działa pod spodem

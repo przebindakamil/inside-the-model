@@ -6,8 +6,6 @@ categories: [Mini-eksperyment i powtórka]
 lekcja_nr: 3
 ---
 
-# Mini-eksperyment: zbuduj własny model językowy (bigram) w 30 linijkach
-
 Po co to rozumieć: bo po tokenizacji i samplingu masz już wszystkie klocki, żeby zbudować działający — choć prymitywny — model językowy i zobaczyć na własne oczy, czym duży model różni się od niego tylko skalą i architekturą, a nie magią.
 
 ## Jak to działa pod spodem
