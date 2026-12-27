@@ -5,18 +5,18 @@ layout: default
 <p class="lead">Codzienne lekcje o technicznym działaniu AI. Jeden mechanizm dziennie, z eksperymentem do wykonania samemu i pułapką na końcu.</p>
 <div class="toolbar" role="search">
   <label for="szukaj">Szukaj:</label>
-  <input id="szukaj" type="search" placeholder="np. embeddingi, uwaga, cache" autocomplete="off">
+  <input id="szukaj" type="search" placeholder="np. embeddingi, ewaluacja, 09" autocomplete="off">
   <label for="kategoria">Kategoria:</label>
   <select id="kategoria">
     <option value="">Wszystkie</option>
     {% assign cats = site.categories | sort %}
-    {% for cat in cats %}<option value="{{ cat[0] | downcase }}">{{ cat[0] }}</option>{% endfor %}
+    {% for cat in cats %}<option value="{{ cat[0] | downcase | escape }}">{{ cat[0] | escape }}</option>{% endfor %}
   </select>
 </div>
 <p class="filter-status" id="filter-status" aria-live="polite"></p>
 <div class="file-list" id="lista-lekcji">
 {% for post in site.posts %}
-  <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}" data-title="{{ post.title | downcase }}" data-category="{{ post.categories | join: ', ' | downcase }}">
+  <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}" data-title="{{ post.title | downcase | escape }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}" data-nr="{{ post.lekcja_nr }}">
     <span class="file-icon" aria-hidden="true">📄</span>
     <span class="file-main">
       <span class="file-title">{{ post.lekcja_nr | prepend: '0' | slice: -2, 2 }}. {{ post.title }}</span>
@@ -24,12 +24,25 @@ layout: default
     </span>
   </a>
 {% endfor %}
+  <p class="empty-msg" id="brak-wynikow" hidden>Brak lekcji pasujących do wyszukiwania. Zmień zapytanie lub kategorię.</p>
 </div>
 
 <script>
 (function(){
-  var q=document.getElementById('szukaj'),c=document.getElementById('kategoria'),rows=[].slice.call(document.querySelectorAll('.file-row')),st=document.getElementById('filter-status');
-  function filtruj(){var s=q.value.trim().toLowerCase(),k=c.value,n=0;rows.forEach(function(r){var ok=(!s||r.dataset.title.indexOf(s)>-1)&&(!k||r.dataset.category.indexOf(k)>-1);r.style.display=ok?'':'none';if(ok)n++;});st.textContent=(s||k)?('Znaleziono lekcji: '+n):'';}
+  var q=document.getElementById('szukaj'),c=document.getElementById('kategoria'),rows=[].slice.call(document.querySelectorAll('.file-row')),st=document.getElementById('filter-status'),empty=document.getElementById('brak-wynikow'),timer=null;
+  function norm(s){s=s.toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.replace(/ł/g,'l');}
+  rows.forEach(function(r){r._hay=norm((r.dataset.title||'')+' '+(r.dataset.category||''));r._nr=parseInt(r.dataset.nr,10);});
+  function filtruj(){
+    var tokens=norm(q.value).split(/\s+/).filter(function(t){return t;}),k=c.value,n=0;
+    rows.forEach(function(r){
+      var ok=tokens.every(function(t){return r._hay.indexOf(t)>-1||(/^\d+$/.test(t)&&parseInt(t,10)===r._nr);})&&(!k||r.dataset.category.indexOf(k)>-1);
+      r.style.display=ok?'':'none';if(ok)n++;
+    });
+    empty.hidden=n!==0;
+    var msg=(tokens.length||k)?('Znaleziono lekcji: '+n):'';
+    clearTimeout(timer);timer=setTimeout(function(){st.textContent=msg;},300);
+  }
   q.addEventListener('input',filtruj);c.addEventListener('change',filtruj);
+  filtruj();
 })();
 </script>

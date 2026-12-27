@@ -59,3 +59,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .copy-btn:active{border-color:#404040 #fff #fff #404040}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:#fff;padding:0}.taskbar,.menubar,.titlebar-buttons,.lesson-nav,.crumb,.copy-btn{display:none}.window{border:none;box-shadow:none}.lesson{border:none}}
+.empty-msg{margin:0;padding:14px 12px}
+.empty-msg[hidden]{display:none}
+.file-row:focus-visible{outline:2px dotted #fff;outline-offset:-4px}
