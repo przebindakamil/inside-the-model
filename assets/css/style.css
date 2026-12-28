@@ -62,3 +62,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .empty-msg{margin:0;padding:14px 12px}
 .empty-msg[hidden]{display:none}
 .file-row:focus-visible{outline:2px dotted #fff;outline-offset:-4px}
+.lesson{overflow-wrap:break-word}
+.lesson code{overflow-wrap:anywhere}
+.lesson img{max-width:100%;height:auto}
+.table-wrap{overflow-x:auto;margin:16px 0;border:2px solid;border-color:#404040 #fff #fff #404040;background:#fff}
+.table-wrap:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.lesson table{border-collapse:collapse;width:100%;margin:0;font-size:15px}
+.lesson th,.lesson td{border:1px solid #808080;padding:6px 10px;text-align:left;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+.lesson th{background:#c0c0c0}
+@media(max-width:600px){.lesson table{font-size:14px}.lesson th,.lesson td{padding:5px 6px}}
+@media print{.table-wrap{overflow:visible;border:none}}
