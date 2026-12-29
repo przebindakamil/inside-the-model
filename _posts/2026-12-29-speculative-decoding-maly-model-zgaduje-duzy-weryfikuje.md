@@ -14,7 +14,7 @@ Wiesz już z lekcji o KV cache (22.12), że generowanie jest sekwencyjne: jeden 
 
 Speculative decoding ([Leviathan, Kalman i Matias, 2023](https://arxiv.org/abs/2211.17192)) wykorzystuje dokładnie tę asymetrię. Pracują dwa modele o tym samym tokenizerze: mały i tani **draft** (rozkład `q`) oraz duży **target** (rozkład `p`), czyli ten, którego odpowiedzi naprawdę chcesz.
 
-1. Draft generuje zachłannie/autoregresyjnie γ tokenów pod rząd (np. γ = 4). Jest mały, więc to tanie.
+1. Draft generuje autoregresyjnie γ tokenów pod rząd (np. γ = 4). Jest mały, więc to tanie.
 2. Target robi **jeden** przebieg na prefiksie wydłużonym o te γ zgadnięć. Dzięki masce przyczynowej ten jeden przebieg daje rozkłady `p` na wszystkich γ+1 pozycjach naraz — tak jakby target sam generował te tokeny krok po kroku.
 3. Zgadywane tokeny przegląda się od lewej. Token `x` zaproponowany przez draft akceptuje się z prawdopodobieństwem `min(1, p(x)/q(x))`. Przy pierwszym odrzuceniu losuje się token zastępczy z rozkładu resztkowego `norm(max(0, p − q))` i kończy rundę. Jeśli wszystkie γ tokenów przejdzie, dokłada się jeszcze jeden „bonusowy" token wylosowany z `p` na ostatniej pozycji.
 
