@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Inside the Model
+description: "Przeglądaj codzienne lekcje o technicznym działaniu AI: architektura modeli, wnioskowanie, embeddingi i RAG, agenci, trening, ewaluacja, eksperymenty i częste pułapki pojęciowe."
 ---
 
-Codzienne lekcje o tym, jak AI działa technicznie: architektura modeli, wnioskowanie i generowanie, embeddingi i RAG, agenci i narzędzia, trening, ewaluacja. Każda lekcja kończy się eksperymentem do wykonania samemu i pułapką, czyli częstym błędnym wyobrażeniem o mechanizmie.
+Tematy: architektura modeli, wnioskowanie i generowanie, embeddingi i RAG, agenci i narzędzia, trening oraz ewaluacja.

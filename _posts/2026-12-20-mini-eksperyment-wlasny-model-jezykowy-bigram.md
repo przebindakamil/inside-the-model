@@ -2,7 +2,7 @@
 layout: post
 title: "Mini-eksperyment: zbuduj własny model językowy (bigram) w 30 linijkach"
 date: 2026-12-20
-categories: [Mini-eksperyment i powtórka]
+categories: [Mini-eksperyment]
 lekcja_nr: 3
 ---
 

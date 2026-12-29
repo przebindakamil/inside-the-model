@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "O projekcie"
+description: "Inside the Model to projekt codziennych lekcji o AI: jeden mechanizm dziennie wyjaśniony od środka, z eksperymentem do samodzielnego wykonania i pułapką pojęciową."
 permalink: /o-projekcie/
 ---
 

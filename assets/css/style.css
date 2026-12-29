@@ -10,6 +10,7 @@ body{margin:0;background:#008080;font-family:Tahoma,"MS Sans Serif",Verdana,sans
 .window-body{padding:18px}
 h1{font-size:28px;margin:0 0 8px}
 .lead{margin:0 0 16px;max-width:65ch}
+.intro p{margin:-8px 0 16px;max-width:65ch}
 .file-list{background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040}
 .file-row{display:flex;gap:10px;padding:10px 12px;color:#000;text-decoration:none;border-top:1px dotted #808080}
 .file-row:first-child{border-top:none}
