@@ -73,3 +73,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .lesson th{background:#c0c0c0}
 @media(max-width:600px){.lesson table{font-size:14px}.lesson th,.lesson td{padding:5px 6px}}
 @media print{.table-wrap{overflow:visible;border:none}}
+.start-hint{background:#ece9d8;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:8px 12px;margin:0 0 12px;line-height:1.45}
+.start-hint a{color:#000080;padding:4px 0}

@@ -4,6 +4,7 @@ layout: default
 <h1>Inside the Model</h1>
 <p class="lead">Codzienne lekcje o technicznym działaniu AI. Jeden mechanizm dziennie, z eksperymentem do wykonania samemu i pułapką na końcu.</p>
 <div class="intro">{{ content }}</div>
+{% assign first_post = site.posts.last %}{% if first_post %}<p class="start-hint">Chcesz czytać po kolei? <a href="{{ first_post.url | relative_url }}">Zacznij od lekcji {% if first_post.lekcja_nr < 10 %}0{% endif %}{{ first_post.lekcja_nr }}: {{ first_post.title | escape }}</a></p>{% endif %}
 <div class="toolbar" role="search">
   <label for="szukaj">Szukaj:</label>
   <input id="szukaj" type="search" placeholder="np. embeddingi, ewaluacja, 09" autocomplete="off">
@@ -20,7 +21,7 @@ layout: default
   <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}" data-title="{{ post.title | downcase | escape }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}" data-nr="{{ post.lekcja_nr }}">
     <span class="file-icon" aria-hidden="true">📄</span>
     <span class="file-main">
-      <span class="file-title">{{ post.lekcja_nr | prepend: '0' | slice: -2, 2 }}. {{ post.title }}</span>
+      <span class="file-title">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}. {{ post.title }}</span>
       <span class="file-meta">{{ post.date | date: "%d.%m.%Y" }} · {{ post.categories | join: ", " }}</span>
     </span>
   </a>
