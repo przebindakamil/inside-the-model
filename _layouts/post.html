@@ -1,28 +1,48 @@
 ---
 layout: default
 ---
-<p class="crumb"><a href="{{ '/' | relative_url }}">← Wszystkie lekcje</a></p>
-<article class="lesson">
-  {% assign words = content | number_of_words %}<p class="lesson-meta">Lekcja {{ page.lekcja_nr }} · {{ page.date | date: "%d.%m.%Y" }} · {{ page.categories | join: ", " | escape }} · ok. {{ words | divided_by: 180 | plus: 1 }} min czytania</p>
-  <h1>{{ page.title | escape }}</h1>
-  <nav class="toc" id="toc" aria-label="Spis treści" hidden><b>Spis treści</b><ul></ul></nav>
-  {{ content }}
-</article>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Strona główna</a></li>
+    <li><a href="{{ '/#lekcje' | relative_url }}">Lekcje</a></li>
+    <li aria-current="page">Lekcja {% if page.lekcja_nr < 10 %}0{% endif %}{{ page.lekcja_nr }}</li>
+  </ol>
+</nav>
+<div class="lesson-layout">
+  <article class="lesson">
+    <header class="lesson-head">
+      <span class="cat-chip" data-category="{{ page.categories | join: ', ' | downcase | escape }}">{{ page.categories | join: ", " | escape }}</span>
+      <h1>{{ page.title | escape }}</h1>
+      {% assign words = content | number_of_words %}
+      <p class="lesson-meta"><span><b>Lekcja {% if page.lekcja_nr < 10 %}0{% endif %}{{ page.lekcja_nr }}</b></span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time><span>ok. {{ words | divided_by: 180 | plus: 1 }} min czytania</span></p>
+    </header>
+    <details class="toc-mobile" id="toc-mobile" hidden>
+      <summary>Spis treści</summary>
+      <ul class="toc-list"></ul>
+    </details>
+    {{ content }}
+  </article>
+  <aside>
+    <nav class="toc" id="toc" aria-label="Spis treści" hidden>
+      <p class="toc-title">Spis treści</p>
+      <ul class="toc-list"></ul>
+    </nav>
+  </aside>
+</div>
 <nav class="lesson-nav" aria-label="Nawigacja między lekcjami">
-  {% if page.previous %}<a class="btn lesson-nav-link" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="lesson-nav-dir">← Poprzednia lekcja {{ page.previous.lekcja_nr }}</span><span class="lesson-nav-title">{{ page.previous.title | escape }}</span></a>{% endif %}
-  {% if page.next %}<a class="btn lesson-nav-link lesson-nav-next" rel="next" href="{{ page.next.url | relative_url }}"><span class="lesson-nav-dir">Następna lekcja {{ page.next.lekcja_nr }} →</span><span class="lesson-nav-title">{{ page.next.title | escape }}</span></a>{% endif %}
+  {% if page.previous %}<a class="lesson-nav-link" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="lesson-nav-dir">← Poprzednia lekcja {% if page.previous.lekcja_nr < 10 %}0{% endif %}{{ page.previous.lekcja_nr }}</span><span class="lesson-nav-title">{{ page.previous.title | escape }}</span></a>{% endif %}
+  {% if page.next %}<a class="lesson-nav-link lesson-nav-next" rel="next" href="{{ page.next.url | relative_url }}"><span class="lesson-nav-dir">Następna lekcja {% if page.next.lekcja_nr < 10 %}0{% endif %}{{ page.next.lekcja_nr }} →</span><span class="lesson-nav-title">{{ page.next.title | escape }}</span></a>{% endif %}
 </nav>
 {% assign cat = page.categories.first %}{% if cat %}{% assign cat_posts = site.categories[cat] | sort: "lekcja_nr" %}{% if cat_posts.size > 1 %}{% assign idx = 0 %}{% for p in cat_posts %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}{% assign start = idx | minus: 2 %}{% assign max_start = cat_posts.size | minus: 4 %}{% if start > max_start %}{% assign start = max_start %}{% endif %}{% if start < 0 %}{% assign start = 0 %}{% endif %}{% assign end = start | plus: 3 %}
 <section class="related" aria-labelledby="powiazane-lekcje">
   <h2 id="powiazane-lekcje">Inne lekcje z kategorii: {{ cat | escape }}</h2>
-  <ul class="file-list related-list">
+  <ul class="related-list">
   {% for p in cat_posts %}{% if forloop.index0 >= start and forloop.index0 <= end and p.url != page.url %}
-    <li><a class="file-row" href="{{ p.url | relative_url }}">
-      <span class="file-icon" aria-hidden="true">📄</span>
-      <span class="file-main">
-        <span class="file-title">{% if p.lekcja_nr < 10 %}0{% endif %}{{ p.lekcja_nr }}. {{ p.title | escape }}</span>
-        <span class="file-meta">{{ p.date | date: "%d.%m.%Y" }}</span>
-      </span>
+    <li><a class="file-row" href="{{ p.url | relative_url }}" data-category="{{ p.categories | join: ', ' | downcase | escape }}">
+      <span class="card-top"><span class="card-nr" aria-hidden="true">{% if p.lekcja_nr < 10 %}0{% endif %}{{ p.lekcja_nr }}</span></span>
+      <span class="file-title">{{ p.title | escape }}</span>
+      <span class="file-meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%d.%m.%Y" }}</time></span>
     </a></li>
   {% endif %}{% endfor %}
   </ul>
@@ -31,12 +51,49 @@ layout: default
 
 <script>
 (function(){
-  var heads=document.querySelectorAll('.lesson h2'),toc=document.getElementById('toc');
-  if(heads.length>1){var ul=toc.querySelector('ul');heads.forEach(function(h,i){if(!h.id)h.id='sekcja-'+(i+1);var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;li.appendChild(a);ul.appendChild(li);});toc.hidden=false;}
-  document.querySelectorAll('.lesson pre').forEach(function(pre){pre.tabIndex=0;var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Kopiuj kod';b.setAttribute('aria-live','polite');var timer=null;function feedback(msg,ms){b.textContent=msg;clearTimeout(timer);timer=setTimeout(function(){b.textContent='Kopiuj kod';},ms);}function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);b.focus();if(ok){feedback('Skopiowano',1500);}else{feedback('Nie udało się skopiować — zaznacz kod ręcznie',3000);}}b.addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(function(){feedback('Skopiowano',1500);},fallback);}else{fallback();}});pre.parentNode.insertBefore(b,pre);});
+  var heads=[].slice.call(document.querySelectorAll('.lesson h2'));
+  var toc=document.getElementById('toc'),tocMobile=document.getElementById('toc-mobile');
+  if(heads.length>1){
+    heads.forEach(function(h,i){if(!h.id)h.id='sekcja-'+(i+1);});
+    document.querySelectorAll('.toc-list').forEach(function(ul){
+      heads.forEach(function(h){
+        var li=document.createElement('li'),a=document.createElement('a');
+        a.href='#'+h.id;a.textContent=h.textContent;
+        li.appendChild(a);ul.appendChild(li);
+      });
+    });
+    toc.hidden=false;tocMobile.hidden=false;
+  }
+  heads.forEach(function(h){
+    var kind=null;
+    if(h.textContent.indexOf('Zadanie')>-1||h.textContent.indexOf('Sprawdź sam')>-1)kind='callout-task';
+    else if(h.textContent.indexOf('Pułapka')>-1)kind='callout-trap';
+    if(!kind)return;
+    var box=document.createElement('div');
+    box.className='callout '+kind;
+    h.parentNode.insertBefore(box,h);
+    var node=h;
+    while(node&&!(node!==h&&node.nodeType===1&&node.tagName==='H2')){
+      var next=node.nextSibling;
+      box.appendChild(node);
+      node=next;
+    }
+  });
+  document.querySelectorAll('.lesson pre').forEach(function(pre){pre.tabIndex=0;var b=document.createElement('button');b.className='copy-btn';b.type='button';b.textContent='Kopiuj kod';b.setAttribute('aria-live','polite');var timer=null;function feedback(msg,ms){b.textContent=msg;clearTimeout(timer);timer=setTimeout(function(){b.textContent='Kopiuj kod';},ms);}function fallback(){var ta=document.createElement('textarea');ta.value=pre.innerText;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);b.focus();if(ok){feedback('Skopiowano',1500);}else{feedback('Nie udało się skopiować — zaznacz kod ręcznie',3000);}}b.addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pre.innerText).then(function(){feedback('Skopiowano',1500);},fallback);}else{fallback();}});var target=(pre.parentNode&&pre.parentNode.classList&&pre.parentNode.classList.contains('highlight'))?pre.parentNode:pre;var wrap=document.createElement('div');wrap.className='code-wrap';target.parentNode.insertBefore(wrap,target);wrap.appendChild(target);wrap.appendChild(b);});
   var wraps=[];
   document.querySelectorAll('.lesson table').forEach(function(t){t.querySelectorAll('thead th').forEach(function(th){th.scope='col';});var w=document.createElement('div');w.className='table-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t);wraps.push(w);});
   function markScrollable(){wraps.forEach(function(w){if(w.scrollWidth>w.clientWidth){w.tabIndex=0;}else{w.removeAttribute('tabindex');}});}
   markScrollable();window.addEventListener('resize',markScrollable);
+  var bar=document.getElementById('reading-progress'),ticking=false;
+  function progress(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0;
+    bar.style.width=pct+'%';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(progress);}
+  },{passive:true});
+  progress();
 })();
 </script>
