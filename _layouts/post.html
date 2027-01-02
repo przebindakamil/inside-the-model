@@ -3,14 +3,14 @@ layout: default
 ---
 <p class="crumb"><a href="{{ '/' | relative_url }}">← Wszystkie lekcje</a></p>
 <article class="lesson">
-  {% assign words = content | number_of_words %}<p class="lesson-meta">Lekcja {{ page.lekcja_nr }} · {{ page.date | date: "%d.%m.%Y" }} · {{ page.categories | join: ", " }} · ok. {{ words | divided_by: 180 | plus: 1 }} min czytania</p>
-  <h1>{{ page.title }}</h1>
+  {% assign words = content | number_of_words %}<p class="lesson-meta">Lekcja {{ page.lekcja_nr }} · {{ page.date | date: "%d.%m.%Y" }} · {{ page.categories | join: ", " | escape }} · ok. {{ words | divided_by: 180 | plus: 1 }} min czytania</p>
+  <h1>{{ page.title | escape }}</h1>
   <nav class="toc" id="toc" aria-label="Spis treści" hidden><b>Spis treści</b><ul></ul></nav>
   {{ content }}
 </article>
 <nav class="lesson-nav" aria-label="Nawigacja między lekcjami">
-  {% if page.previous %}<a class="btn lesson-nav-link" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="lesson-nav-dir">← Poprzednia lekcja {{ page.previous.lekcja_nr }}</span><span class="lesson-nav-title">{{ page.previous.title }}</span></a>{% endif %}
-  {% if page.next %}<a class="btn lesson-nav-link lesson-nav-next" rel="next" href="{{ page.next.url | relative_url }}"><span class="lesson-nav-dir">Następna lekcja {{ page.next.lekcja_nr }} →</span><span class="lesson-nav-title">{{ page.next.title }}</span></a>{% endif %}
+  {% if page.previous %}<a class="btn lesson-nav-link" rel="prev" href="{{ page.previous.url | relative_url }}"><span class="lesson-nav-dir">← Poprzednia lekcja {{ page.previous.lekcja_nr }}</span><span class="lesson-nav-title">{{ page.previous.title | escape }}</span></a>{% endif %}
+  {% if page.next %}<a class="btn lesson-nav-link lesson-nav-next" rel="next" href="{{ page.next.url | relative_url }}"><span class="lesson-nav-dir">Następna lekcja {{ page.next.lekcja_nr }} →</span><span class="lesson-nav-title">{{ page.next.title | escape }}</span></a>{% endif %}
 </nav>
 {% assign cat = page.categories.first %}{% if cat %}{% assign cat_posts = site.categories[cat] | sort: "lekcja_nr" %}{% if cat_posts.size > 1 %}{% assign idx = 0 %}{% for p in cat_posts %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}{% assign start = idx | minus: 2 %}{% assign max_start = cat_posts.size | minus: 4 %}{% if start > max_start %}{% assign start = max_start %}{% endif %}{% if start < 0 %}{% assign start = 0 %}{% endif %}{% assign end = start | plus: 3 %}
 <section class="related" aria-labelledby="powiazane-lekcje">

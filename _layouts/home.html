@@ -21,8 +21,8 @@ layout: default
   <a class="file-row{% if forloop.first %} selected{% endif %}" href="{{ post.url | relative_url }}" data-title="{{ post.title | downcase | escape }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}" data-nr="{{ post.lekcja_nr }}">
     <span class="file-icon" aria-hidden="true">📄</span>
     <span class="file-main">
-      <span class="file-title">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}. {{ post.title }}</span>
-      <span class="file-meta">{{ post.date | date: "%d.%m.%Y" }} · {{ post.categories | join: ", " }}</span>
+      <span class="file-title">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}. {{ post.title | escape }}</span>
+      <span class="file-meta">{{ post.date | date: "%d.%m.%Y" }} · {{ post.categories | join: ", " | escape }}</span>
     </span>
   </a>
 {% endfor %}
