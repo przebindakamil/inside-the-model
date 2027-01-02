@@ -7,7 +7,7 @@ etap: 1
 kolejnosc: 6
 poziom: Podstawy
 czas_min: 7
-prerekwizyty: "Tokeny i okno kontekstu (materiał 5 Etapu 1)"
+prerekwizyty: "Tokeny i okno kontekstu"
 quiz:
   - pytanie: "Co model językowy produkuje w jednym kroku generowania?"
     odpowiedzi: ["Gotowe zdanie", "Rozkład prawdopodobieństwa następnego tokenu dla całego słownika", "Jedną literę"]

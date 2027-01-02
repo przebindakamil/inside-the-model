@@ -7,7 +7,7 @@ etap: 1
 kolejnosc: 8
 poziom: Podstawy
 czas_min: 7
-prerekwizyty: "Tokeny i okno kontekstu oraz Prawdopodobieństwo następnego tokenu (materiały 5–6 Etapu 1)"
+prerekwizyty: "Tokeny i okno kontekstu oraz Prawdopodobieństwo następnego tokenu"
 quiz:
   - pytanie: "Dlaczego przykłady w prompcie (few-shot) tak skutecznie zmieniają odpowiedzi?"
     odpowiedzi: ["Bo model doucza się na nich trwale", "Bo przykłady wyłączają temperaturę", "Bo ustawiają kontekst tak, że kontynuacja w tym samym formacie staje się najbardziej prawdopodobna"]

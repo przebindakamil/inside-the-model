@@ -7,7 +7,7 @@ etap: 1
 kolejnosc: 9
 poziom: Podstawy
 czas_min: 10
-prerekwizyty: "Materiały 5–8 Etapu 1; podstawy JavaScriptu pomocne, ale niewymagane — kod wyjaśniony krok po kroku"
+prerekwizyty: "Poprzednie materiały Etapu 1; podstawy JavaScriptu pomocne, ale niewymagane — kod wyjaśniony krok po kroku"
 quiz:
   - pytanie: "W korpusie po słowie „kot” występuje: śpi ×2, patrzy ×2, je ×1. Ile wynosi P(śpi | kot)?"
     odpowiedzi: ["20%", "40%", "66,7%"]

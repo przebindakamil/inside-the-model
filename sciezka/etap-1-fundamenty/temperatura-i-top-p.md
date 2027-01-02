@@ -7,7 +7,7 @@ etap: 1
 kolejnosc: 7
 poziom: Podstawy
 czas_min: 7
-prerekwizyty: "Prawdopodobieństwo następnego tokenu (materiał 6 Etapu 1)"
+prerekwizyty: "Prawdopodobieństwo następnego tokenu"
 quiz:
   - pytanie: "Co robi temperatura poniżej 1, np. 0,5?"
     odpowiedzi: ["Wyostrza rozkład — lider dostaje jeszcze większą przewagę", "Spłaszcza rozkład — słabsze tokeny dostają większą szansę", "Wyłącza losowanie całkowicie"]
