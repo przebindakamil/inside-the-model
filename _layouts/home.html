@@ -1,7 +1,10 @@
 ---
 layout: default
 ---
-{% assign latest = site.posts.first %}{% assign first_post = site.posts.last %}
+{% assign latest = site.posts.first %}
+{% assign materialy = site.pages | where: "layout", "material" | sort: "kolejnosc" %}
+<script type="application/json" id="materialy-json">[{% for m in materialy %}{% unless forloop.first %},{% endunless %}{"url":{{ m.url | jsonify }},"etap":{{ m.etap | jsonify }},"kolejnosc":{{ m.kolejnosc | jsonify }},"tytul":{{ m.title | jsonify }}}{% endfor %}]</script>
+
 <section class="hero">
   <div class="hero-aurora" aria-hidden="true"></div>
   <div class="hero-tokens" aria-hidden="true">
@@ -12,27 +15,112 @@ layout: default
     <span class="token">KV cache</span>
     <span class="token">kontekst 128k</span>
   </div>
-  <p class="eyebrow">// Inference Lab — codzienne lekcje</p>
-  <h1>Jak naprawdę działa <span class="grad-text">AI</span></h1>
-  <p class="lead">Jeden mechanizm dziennie, wyjaśniony od środka: architektura modeli, wnioskowanie, embeddingi, agenci, trening i ewaluacja — z eksperymentem do wykonania samemu i pułapką na końcu.</p>
+  <p class="eyebrow">// Inference Lab — platforma nauki o AI</p>
+  <h1>Zrozum AI od środka. <span class="grad-text">Krok po kroku.</span></h1>
+  <p class="lead">Inside the Model uczy, jak działa AI i jak budować z nią niezawodne systemy — od podstawowych pojęć po agentów, ewaluację i produkcję. Po polsku, profesjonalnie, ale ludzkim językiem, bez hype'u.</p>
   <div class="intro">{{ content }}</div>
   <div class="hero-cta">
-    {% if latest %}<a class="btn btn-primary" href="{{ latest.url | relative_url }}">Najnowsza lekcja {% if latest.lekcja_nr < 10 %}0{% endif %}{{ latest.lekcja_nr }} →</a>{% endif %}
-    {% if first_post %}<a class="btn" href="{{ first_post.url | relative_url }}">Zacznij od lekcji {% if first_post.lekcja_nr < 10 %}0{% endif %}{{ first_post.lekcja_nr }}</a>{% endif %}
+    <a class="btn btn-primary" href="{{ '/sciezka/etap-0-orientacja/' | relative_url }}">Zacznij od Etapu 0 →</a>
+    <a class="btn" href="{{ '/sciezka/' | relative_url }}">Zobacz mapę ścieżki</a>
   </div>
   <dl class="hero-stats">
-    <div class="stat"><dt>Lekcji</dt><dd>{{ site.posts.size }}</dd></div>
-    <div class="stat"><dt>Kategorii</dt><dd>{{ site.categories.size }}</dd></div>
-    <div class="stat"><dt>Nowa lekcja</dt><dd><span class="grad-text">codziennie</span></dd></div>
+    <div class="stat"><dt>Etapów ścieżki</dt><dd>8</dd></div>
+    <div class="stat"><dt>Materiałów</dt><dd>{{ materialy.size }}</dd></div>
+    <div class="stat"><dt>Codziennych lekcji</dt><dd>{{ site.posts.size }}</dd></div>
+    <div class="stat"><dt>Konto i śledzenie</dt><dd><span class="grad-text">brak</span></dd></div>
   </dl>
 </section>
 
+<section class="kontynuuj" id="kontynuuj" aria-labelledby="kontynuuj-naglowek" hidden>
+  <p class="eyebrow">// Twój postęp (tylko w tej przeglądarce)</p>
+  <h2 id="kontynuuj-naglowek">Kontynuuj naukę</h2>
+  <p class="kontynuuj-tytul" data-kontynuuj-tytul></p>
+  <p class="kontynuuj-info" data-kontynuuj-info></p>
+  <div class="postep" data-postep-calkowity>
+    <div class="postep-tor" data-postep-tor role="progressbar" aria-label="Postęp całej ścieżki" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="postep-pasek" data-postep-pasek></span>
+    </div>
+    <span class="postep-tekst" data-postep-tekst></span>
+  </div>
+  <p class="btn-row"><a class="btn btn-primary" data-kontynuuj-link href="{{ '/sciezka/' | relative_url }}">Przejdź do następnego materiału →</a></p>
+</section>
+
+<section aria-labelledby="punkt-startu">
+  <div class="section-head">
+    <h2 id="punkt-startu">Wybierz punkt startu</h2>
+    <p>Nie musisz zaczynać od zera, jeśli część drogi masz już za sobą.</p>
+  </div>
+  <ul class="start-grid">
+    <li class="start-card">
+      <p class="start-kicker">Start od zera</p>
+      <h3>„Używam AI, ale nie wiem, jak działa”</h3>
+      <p>Etap 0 bez wiedzy technicznej: mapa pojęć, granice AI i nawyk weryfikacji odpowiedzi.</p>
+      <a class="btn" href="{{ '/sciezka/etap-0-orientacja/' | relative_url }}">Etap 0: Orientacja →</a>
+    </li>
+    <li class="start-card">
+      <p class="start-kicker">Znam podstawy</p>
+      <h3>„Chcę zrozumieć model językowy naprawdę”</h3>
+      <p>Tokeny, prawdopodobieństwo, temperatura i prompt — fundamenty, na których stoi cała reszta.</p>
+      <a class="btn" href="{{ '/sciezka/etap-1-fundamenty/' | relative_url }}">Etap 1: Fundamenty →</a>
+    </li>
+    <li class="start-card">
+      <p class="start-kicker">Buduję systemy</p>
+      <h3>„Pracuję z modelami i chcę robić to niezawodnie”</h3>
+      <p>API, structured output, RAG, agenci i ewaluacja — praktyka z pomiarem jakości.</p>
+      <a class="btn" href="{{ '/sciezka/etap-3-praca-z-modelami/' | relative_url }}">Etap 3: Praca z modelami →</a>
+    </li>
+  </ul>
+</section>
+
+<section aria-labelledby="mapa-sciezki">
+  <div class="section-head">
+    <h2 id="mapa-sciezki">Mapa ścieżki nauki</h2>
+    <p>Osiem etapów w kolejności. Etapy 0–1 są gotowe, kolejne powstają — każdy kończy się praktycznym rezultatem.</p>
+  </div>
+  <ol class="etapy-lista">
+  {% for etap in site.data.etapy %}
+    <li class="etap-karta{% if etap.status == 'w-przygotowaniu' %} etap-w-przygotowaniu{% endif %}">
+      <a class="etap-link" href="{{ '/sciezka/' | append: etap.slug | append: '/' | relative_url }}">
+        <span class="etap-top">
+          <span class="etap-nr">Etap {{ etap.nr }}</span>
+          <span class="status-chip status-{{ etap.status }}">{% if etap.status == 'gotowy' %}gotowy{% else %}w przygotowaniu{% endif %}</span>
+        </span>
+        <span class="etap-nazwa">{{ etap.nazwa | escape }}</span>
+        <span class="etap-rezultat">{{ etap.rezultat | escape }}</span>
+        <span class="etap-meta">{{ etap.poziom | escape }} · {{ etap.czas | escape }}</span>
+      </a>
+      <div class="postep" data-etap-postep="{{ etap.nr }}">
+        <div class="postep-tor" data-postep-tor role="progressbar" aria-label="Postęp etapu {{ etap.nr }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="postep-pasek" data-postep-pasek></span>
+        </div>
+        <span class="postep-tekst" data-postep-tekst></span>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+
+<section aria-labelledby="jak-dziala-nauka">
+  <div class="section-head">
+    <h2 id="jak-dziala-nauka">Jak działa nauka</h2>
+  </div>
+  <ol class="kroki">
+    <li><span class="krok-nr">1</span><h3>Czytaj jeden materiał</h3><p>Jeden materiał = jeden cel. Poziom, czas i prerekwizyty znasz przed startem.</p></li>
+    <li><span class="krok-nr">2</span><h3>Zrób zadanie i quiz</h3><p>Krótki eksperyment i quiz z wyjaśnieniami — dowód, że mechanizm naprawdę działa w głowie.</p></li>
+    <li><span class="krok-nr">3</span><h3>Oznacz postęp</h3><p>Postęp zapisuje się lokalnie w przeglądarce. Bez konta, bez śledzenia, z eksportem do pliku.</p></li>
+    <li><span class="krok-nr">4</span><h3>Pogłęb w laboratorium</h3><p>Codzienne lekcje to techniczne pogłębienia podpięte pod etapy ścieżki.</p></li>
+  </ol>
+</section>
+
 {% if latest %}
-<section aria-labelledby="najnowsza-lekcja">
-  <div class="section-head"><h2 id="najnowsza-lekcja">Świeżo z laboratorium</h2></div>
+<section aria-labelledby="laboratorium">
+  <div class="section-head">
+    <h2 id="laboratorium">Laboratorium: codzienne lekcje</h2>
+    <p>Jeden mechanizm dziennie, głębiej niż w ścieżce. <a href="{{ '/codzienne-lekcje/' | relative_url }}">Wszystkie lekcje →</a></p>
+  </div>
   <article class="featured" data-category="{{ latest.categories | join: ', ' | downcase | escape }}">
     <a href="{{ latest.url | relative_url }}">
-      <p class="featured-label">Najnowsza lekcja</p>
+      <p class="featured-label">Najnowsza codzienna lekcja</p>
       <span class="cat-chip" data-category="{{ latest.categories | join: ', ' | downcase | escape }}">{{ latest.categories | join: ", " | escape }}</span>
       <h3>{{ latest.title | escape }}</h3>
       {% assign latest_zajawka = latest.description | default: latest.excerpt | strip_html | normalize_whitespace | strip %}
@@ -44,114 +132,27 @@ layout: default
 </section>
 {% endif %}
 
-<section id="lekcje" aria-labelledby="wszystkie-lekcje">
+<section aria-labelledby="popularne-wejscia">
   <div class="section-head">
-    <h2 id="wszystkie-lekcje">Wszystkie lekcje</h2>
-    <p>Szukaj po temacie, kategorii albo numerze — skrót <kbd>/</kbd> ustawia kursor w wyszukiwarce.</p>
+    <h2 id="popularne-wejscia">Popularne wejścia</h2>
   </div>
-  <div class="toolbar" role="search">
-    <div class="search-box">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="szukaj" type="search" placeholder="Szukaj: np. embeddingi, ewaluacja, 09…" autocomplete="off" aria-label="Szukaj lekcji">
-      <kbd class="search-kbd" aria-hidden="true">/</kbd>
-    </div>
-    <select id="kategoria" aria-label="Kategoria">
-      <option value="">Wszystkie kategorie</option>
-      {% assign cats = site.categories | sort %}
-      {% for cat in cats %}<option value="{{ cat[0] | downcase | escape }}">{{ cat[0] | escape }}</option>{% endfor %}
-    </select>
-  </div>
-  <ul class="chips" aria-label="Filtr kategorii">
-    <li><button class="chip" type="button" data-filter="" aria-pressed="true">Wszystkie</button></li>
-    {% for cat in cats %}<li><button class="chip" type="button" data-filter="{{ cat[0] | downcase | escape }}" aria-pressed="false">{{ cat[0] | escape }}</button></li>{% endfor %}
+  <ul class="wejscia">
+    {% for m in materialy limit: 3 %}
+    <li><a href="{{ m.url | relative_url }}"><span class="wejscie-typ">Materiał · Etap {{ m.etap }}</span><span class="wejscie-tytul">{{ m.title | escape }}</span></a></li>
+    {% endfor %}
+    <li><a href="{{ '/slowniczek/' | relative_url }}"><span class="wejscie-typ">Słowniczek</span><span class="wejscie-tytul">Pojęcia AI po ludzku, z linkami do pogłębień</span></a></li>
+    <li><a href="{{ '/szukaj/' | relative_url }}"><span class="wejscie-typ">Wyszukiwarka</span><span class="wejscie-tytul">Znajdź temat w ścieżce, lekcjach i słowniczku (skrót: /)</span></a></li>
+    <li><a href="{{ '/codzienne-lekcje/' | relative_url }}"><span class="wejscie-typ">Laboratorium</span><span class="wejscie-tytul">Wszystkie codzienne lekcje z filtrami kategorii i poziomu</span></a></li>
   </ul>
-  <p class="filter-status" id="filter-status" aria-live="polite"></p>
-  <ul class="lesson-grid" id="lista-lekcji">
-  {% for post in site.posts %}
-    <li class="file-row" data-title="{{ post.title | downcase | escape }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}" data-nr="{{ post.lekcja_nr }}">
-      <a class="card-link" href="{{ post.url | relative_url }}">
-        <span class="card-top">
-          <span class="card-nr" aria-hidden="true">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}</span>
-          <span class="cat-chip" data-category="{{ post.categories | join: ', ' | downcase | escape }}">{{ post.categories | join: ", " | escape }}</span>
-        </span>
-        <span class="card-title">{{ post.title | escape }}</span>
-        {% assign zajawka = post.description | default: post.excerpt | strip_html | normalize_whitespace | strip %}
-        <span class="card-excerpt">{{ zajawka | truncatewords: 22 | escape }}</span>
-        {% assign post_words = post.content | number_of_words %}
-        <span class="card-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><span>ok. {{ post_words | divided_by: 180 | plus: 1 }} min</span></span>
-      </a>
-    </li>
-  {% endfor %}
-  </ul>
-  <p class="empty-msg" id="brak-wynikow" hidden>Brak lekcji pasujących do wyszukiwania. Zmień zapytanie lub kategorię.</p>
 </section>
 
-<section aria-labelledby="sciezka-nauki">
-  <div class="section-head">
-    <h2 id="sciezka-nauki">Ścieżka nauki</h2>
-    <p>Kategorie w kolejności, w jakiej warto je poznawać. Kliknij krok, żeby przefiltrować listę.</p>
+<section class="zasady-blok" aria-labelledby="slowniczek-zasady">
+  <div>
+    <h2 id="slowniczek-zasady">Słowniczek i zasady źródeł</h2>
+    <p>Termin fachowy pojawia się dopiero, gdy jest potrzebny — po polsku i po angielsku przy pierwszym użyciu. Liczby mają źródło i datę, analogie zaznaczoną granicę, a twierdzenia o narzędziach i cenach datę weryfikacji.</p>
   </div>
-  {% assign steps = "Architektura modeli|Z czego zbudowany jest transformer: tokeny, uwaga, pozycja.;;Wnioskowanie i generowanie|Jak model generuje odpowiedź token po tokenie i co to kosztuje.;;Embeddingi i wyszukiwanie|Wektory znaczeń, RAG i wyszukiwanie, które naprawdę trafia.;;Agenci i narzędzia|Tool use, MCP i granica między modelem a Twoim kodem.;;Trening i dostrajanie|Pretraining, SFT, RLHF i tanie adaptery w rodzaju LoRA.;;Ewaluacja i niezawodność|Halucynacje, structured output i mierzenie jakości.;;Mini-eksperyment|Zbuduj sam: mały model i RAG na własnych notatkach." | split: ";;" %}
-  <ol class="path">
-  {% for step in steps %}{% assign parts = step | split: "|" %}{% assign step_cat = parts[0] %}{% assign step_posts = site.categories[step_cat] %}{% if step_posts %}
-    <li>
-      <button class="path-step" type="button" data-filter="{{ step_cat | downcase | escape }}" data-category="{{ step_cat | downcase | escape }}">
-        <span class="path-num">Krok {% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-        <span class="path-name">{{ step_cat | escape }}</span>
-        <span class="path-desc">{{ parts[1] | escape }}</span>
-        <span class="path-count">{{ step_posts.size }} {% if step_posts.size == 1 %}lekcja{% elsif step_posts.size < 5 %}lekcje{% else %}lekcji{% endif %} →</span>
-      </button>
-    </li>
-  {% endif %}{% endfor %}
-  </ol>
+  <p class="btn-row">
+    <a class="btn" href="{{ '/slowniczek/' | relative_url }}">Otwórz słowniczek</a>
+    <a class="btn" href="{{ '/o-projekcie/#zasady-zrodel' | relative_url }}">Zasady źródeł</a>
+  </p>
 </section>
-
-<script>
-(function(){
-  var q=document.getElementById('szukaj'),c=document.getElementById('kategoria'),rows=[].slice.call(document.querySelectorAll('.file-row')),st=document.getElementById('filter-status'),empty=document.getElementById('brak-wynikow'),timer=null;
-  var chips=[].slice.call(document.querySelectorAll('.chip[data-filter]'));
-  function norm(s){s=s.toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.replace(/ł/g,'l');}
-  rows.forEach(function(r){r._hay=norm((r.dataset.title||'')+' '+(r.dataset.category||''));r._nr=parseInt(r.dataset.nr,10);});
-  function syncChips(){
-    chips.forEach(function(ch){ch.setAttribute('aria-pressed',ch.dataset.filter===c.value?'true':'false');});
-  }
-  function filtruj(){
-    var tokens=norm(q.value).split(/\s+/).filter(function(t){return t;}),k=c.value,n=0;
-    rows.forEach(function(r){
-      var ok=tokens.every(function(t){return r._hay.indexOf(t)>-1||(/^\d+$/.test(t)&&parseInt(t,10)===r._nr);})&&(!k||r.dataset.category.indexOf(k)>-1);
-      r.style.display=ok?'':'none';if(ok)n++;
-    });
-    empty.hidden=n!==0;
-    var msg=(tokens.length||k)?('Znaleziono lekcji: '+n):'';
-    clearTimeout(timer);timer=setTimeout(function(){st.textContent=msg;},300);
-    syncChips();
-  }
-  q.addEventListener('input',filtruj);c.addEventListener('change',filtruj);
-  document.querySelectorAll('[data-filter]').forEach(function(el){
-    el.addEventListener('click',function(){
-      c.value=el.dataset.filter;
-      filtruj();
-      if(!el.classList.contains('chip')){
-        document.getElementById('lekcje').scrollIntoView({behavior:'smooth',block:'start'});
-      }
-    });
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
-    var t=e.target;
-    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
-    e.preventDefault();
-    q.scrollIntoView({behavior:'smooth',block:'center'});
-    q.focus({preventScroll:true});
-  });
-  filtruj();
-  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
-      });
-    },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
-    rows.forEach(function(r){r.classList.add('reveal-init');io.observe(r);});
-  }
-})();
-</script>

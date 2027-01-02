@@ -1,0 +1,152 @@
+- nr: 0
+  slug: etap-0-orientacja
+  nazwa: "Orientacja: mapa świata AI"
+  poziom: "Start"
+  czas: "ok. 1–1,5 godz."
+  status: gotowy
+  rezultat: "Rozróżniasz AI, model językowy i aplikację, wiesz, gdzie AI działa dobrze, a gdzie zawodnie, i potrafisz zweryfikować odpowiedź, zanim jej zaufasz."
+  moduly:
+    - nazwa: "Czym jest AI, a czym model językowy"
+      opis: "AI, uczenie maszynowe, deep learning, GenAI i LLM — mapa pojęć bez żargonu i bez magii."
+    - nazwa: "Jak model językowy generuje odpowiedź"
+      opis: "Od pytania do tekstu: co model naprawdę liczy i dlaczego odpowiedź powstaje kawałek po kawałku."
+    - nazwa: "Dlaczego model brzmi pewnie, gdy zgaduje"
+      opis: "Pewny ton to styl, nie dowód. Skąd biorą się halucynacje i jak je rozpoznawać."
+    - nazwa: "Bezpieczne użycie i weryfikacja"
+      opis: "Prywatność, źródła, prawa autorskie i prosty nawyk sprawdzania odpowiedzi przed użyciem."
+  projekt: "Audyt własnego użycia AI: wybierz 3 zadania, dla których używasz (albo chcesz używać) AI, i dla każdego zapisz cel, dane, ryzyko, sposób weryfikacji oraz realną oszczędność czasu."
+- nr: 1
+  slug: etap-1-fundamenty
+  nazwa: "Fundamenty modelu językowego"
+  poziom: "Podstawy"
+  czas: "ok. 2 godz."
+  status: gotowy
+  rezultat: "Rozumiesz tokeny, okno kontekstu i prawdopodobieństwo następnego tokenu, świadomie ustawiasz temperaturę i top-p, a prompt traktujesz jak sterowanie kontekstem — nie zaklęcie."
+  moduly:
+    - nazwa: "Tokeny i okno kontekstu"
+      opis: "Model nie widzi liter ani słów. Tokeny decydują o koszcie, limicie i „zapominaniu” rozmowy."
+    - nazwa: "Prawdopodobieństwo następnego tokenu"
+      opis: "Jedno zadanie modelu: rozkład prawdopodobieństwa na kolejny token. Logity i softmax po ludzku."
+    - nazwa: "Temperatura i top-p"
+      opis: "Kto wybiera następny token i jak ustawienia losowania zmieniają powtarzalność odpowiedzi."
+    - nazwa: "Prompt jako sterowanie kontekstem"
+      opis: "Prompt nie programuje modelu — ustawia kontekst, z którego model przewiduje dalszy ciąg."
+    - nazwa: "Zbuduj własny model językowy: bigram"
+      opis: "Mini-eksperyment: działający model językowy z tabeli zliczeń, który pokazuje, czym LLM różni się skalą, a nie magią."
+  projekt: "Laboratorium modelu językowego: porównaj tokenizację tekstu PL i EN, przetestuj tę samą prośbę przy trzech temperaturach i zapisz w tabeli koszt, czas i różnice w odpowiedziach."
+- nr: 2
+  slug: etap-2-transformer-trening-inferencja
+  nazwa: "Transformer, trening i inferencja"
+  poziom: "Średniozaawansowany"
+  czas: "ok. 4–6 godz."
+  status: w-przygotowaniu
+  rezultat: "Potrafisz wyjaśnić uwagę (attention), etapy treningu i koszt inferencji oraz przewidzieć, skąd biorą się latencja, limity kontekstu i halucynacje."
+  moduly:
+    - nazwa: "Uwaga (attention): Q, K, V po ludzku"
+      opis: "Jak tokeny mieszają informację z całego kontekstu i dlaczego maska przyczynowa chroni przed podglądaniem odpowiedzi."
+    - nazwa: "Architektura transformera i kodowanie pozycji"
+      opis: "Warstwy, głowice uwagi, feed-forward i RoPE — co naprawdę siedzi w środku modelu."
+    - nazwa: "Trening: pretraining, SFT, RLHF i DPO"
+      opis: "Od przewidywania tekstu do asystenta: dane, funkcja straty i dostrajanie do instrukcji."
+    - nazwa: "Inferencja: prefill, decode i KV cache"
+      opis: "Dlaczego pierwszy token przychodzi późno, a potem tekst „leci”, i czemu długi kontekst zjada pamięć GPU."
+    - nazwa: "Koszt, latencja i kwantyzacja"
+      opis: "Speculative decoding, modele lokalne a chmurowe i rachunek, który decyduje o cenie tokena."
+    - nazwa: "Ograniczenia modeli językowych"
+      opis: "Halucynacje, aktualność wiedzy, rozumowanie i prompt injection — granice, których nie usuwa większy model."
+  projekt: "Policz ręcznie uwagę dla trzech tokenów, zmierz czas do pierwszego tokenu dla krótkiego i długiego promptu i zapisz, co dokładnie zmieniło się w koszcie i latencji."
+- nr: 3
+  slug: etap-3-praca-z-modelami
+  nazwa: "Praca z modelami w praktyce"
+  poziom: "Średniozaawansowany"
+  czas: "ok. 3–5 godz."
+  status: w-przygotowaniu
+  rezultat: "Budujesz wywołania modelu jak specyfikację: z rolami, schematem wyjścia, walidacją i pomiarem kosztu — zamiast zgadywać promptem."
+  moduly:
+    - nazwa: "Prompt jako specyfikacja"
+      opis: "Instrukcje systemowe, few-shot i dekompozycja zadania na kroki, które da się sprawdzić."
+    - nazwa: "API modeli w praktyce"
+      opis: "Role wiadomości, streaming, limity, retry i wybór modelu do zadania oraz budżetu."
+    - nazwa: "Structured output i walidacja"
+      opis: "JSON Schema, walidacja składni a znaczenia oraz uczciwe „nie wiem” zamiast wymyślonej wartości."
+    - nazwa: "Kontekst i pamięć aplikacji"
+      opis: "Co aplikacja dokłada do okna kontekstu i gdzie naprawdę mieszka „pamięć” rozmowy."
+    - nazwa: "Multimodalność"
+      opis: "Obraz, audio i dokumenty na wejściu modelu: możliwości, koszty i typowe błędy."
+  projekt: "Ekstraktor danych z dokumentów: schemat wyjścia, walidacja, zestaw testowy i pomiar dokładności na własnych przykładach."
+- nr: 4
+  slug: etap-4-embeddingi-rag
+  nazwa: "Embeddingi, wyszukiwanie i RAG"
+  poziom: "Średniozaawansowany"
+  czas: "ok. 4–6 godz."
+  status: w-przygotowaniu
+  rezultat: "Projektujesz wyszukiwanie semantyczne i RAG z cytatami, a błędy diagnozujesz na poziomie pobierania i odpowiedzi — nie „model jest głupi”."
+  moduly:
+    - nazwa: "Embeddingi i podobieństwo semantyczne"
+      opis: "Tekst jako wektor, podobieństwo cosinusowe i dlaczego porównywać wolno tylko wektory z tego samego modelu."
+    - nazwa: "Wyszukiwanie hybrydowe i reranking"
+      opis: "Słowa kluczowe plus semantyka: kiedy każde podejście wygrywa i jak je łączyć."
+    - nazwa: "Chunking, metadane i bazy wektorowe"
+      opis: "Jak dzielić dokumenty, żeby fragmenty miały sens, i co naprawdę przechowuje baza wektorowa."
+    - nazwa: "Architektura RAG z cytowaniem"
+      opis: "Pobieranie, kontekst, odpowiedź ze źródłami i odmowa, gdy źródeł brak. RAG a fine-tuning i długi kontekst."
+    - nazwa: "Jakość RAG: pomiar i diagnoza błędów"
+      opis: "Trafność pobierania a zgodność odpowiedzi, zestawy testowe i analiza przypadków, które nie działają."
+  projekt: "Asystent wiedzy na własnych notatkach z cytatami, 30 pytań testowych i pisemna analiza błędów: pobieranie czy generowanie?"
+- nr: 5
+  slug: etap-5-agenci
+  nazwa: "Narzędzia, agenci i automatyzacja"
+  poziom: "Średniozaawansowany"
+  czas: "ok. 4–6 godz."
+  status: w-przygotowaniu
+  rezultat: "Projektujesz agentów z ograniczonymi narzędziami, limitami kroków, logiem i akceptacją człowieka — i wiesz, gdzie kończy się model, a zaczyna odpowiedzialność Twojego kodu."
+  moduly:
+    - nazwa: "Tool use: model proponuje, kod wykonuje"
+      opis: "Schematy parametrów, błędy narzędzi, uprawnienia i człowiek w pętli przy skutkach ubocznych."
+    - nazwa: "Architektura agenta"
+      opis: "Pętla, planowanie, pamięć robocza, delegowanie i wielu agentów — oraz kiedy agent to przerost formy."
+    - nazwa: "MCP: host, klient, serwer"
+      opis: "Tools, resources i prompts, koszt katalogu narzędzi oraz ryzyko tool poisoningu."
+    - nazwa: "Agenci w pracy i rola zarządcy harnessu"
+      opis: "Pliki, kod, przeglądarka, testy i dane: jak ustawiać agentom granice, kontekst i kryteria gotowości."
+    - nazwa: "Niezawodność automatyzacji"
+      opis: "Pętle bez końca, limity, checkpointy, logi, testy scenariuszowe i eskalacja do człowieka."
+  projekt: "Agent z maksymalnie 3 narzędziami, limitem kroków, logiem decyzji, walidacją wejść i akceptacją człowieka przed działaniem ze skutkiem ubocznym."
+- nr: 6
+  slug: etap-6-ewaluacja-produkcja
+  nazwa: "Ewaluacja, bezpieczeństwo i produkcja"
+  poziom: "Zaawansowany"
+  czas: "ok. 4–6 godz."
+  status: w-przygotowaniu
+  rezultat: "Mierzysz jakość systemu AI na golden datasecie, bronisz go przed prompt injection i wyciekiem danych oraz liczysz koszt zadania przed wdrożeniem."
+  moduly:
+    - nazwa: "Ewaluacja: golden dataset i metryki"
+      opis: "Ocena człowieka, LLM-sędzia, regresje oraz ewaluacja RAG i agentów bez zgadywania."
+    - nazwa: "Bezpieczeństwo systemów AI"
+      opis: "Prompt injection, nieufne dokumenty, nadmierne uprawnienia, sekrety i dane osobowe."
+    - nazwa: "Obserwowalność i utrzymanie"
+      opis: "Logi, dryf jakości, fallbacki i wersjonowanie promptów oraz modeli."
+    - nazwa: "Koszty i routing modeli"
+      opis: "Koszt zadania, cache, routing do mniejszych modeli i uczciwa odpowiedź, kiedy AI się nie opłaca."
+    - nazwa: "Wdrożenie produktu AI"
+      opis: "UX niepewności, źródła przy odpowiedziach, feedback użytkowników i odpowiedzialność za błędy."
+  projekt: "Ewaluacja i hardening własnego systemu: 50 przypadków testowych, testy injection, limity kosztów i pisemna decyzja wdrożeniowa."
+- nr: 7
+  slug: etap-7-dostrajanie-modele-otwarte
+  nazwa: "Dostrajanie i modele otwarte"
+  poziom: "Zaawansowany"
+  czas: "ok. 3–5 godz."
+  status: w-przygotowaniu
+  rezultat: "Wybierasz między promptem, RAG, fine-tuningiem i modelem lokalnym na podstawie jakości, kosztu i utrzymania — a nie mody."
+  moduly:
+    - nazwa: "Drzewo decyzji: prompt, RAG, fine-tuning, trening"
+      opis: "Destylacja, dostrajanie i trening od zera: kiedy każda droga ma sens, a kiedy to droga na skróty donikąd."
+    - nazwa: "Dane do dostrajania i licencje"
+      opis: "Jakość przykładów, format instrukcji i prawa do danych oraz wag modelu."
+    - nazwa: "LoRA, QLoRA i adaptery"
+      opis: "Zamrożony model i mały adapter: jak działa, ile kosztuje i jak ocenić efekt po dostrajaniu."
+    - nazwa: "Modele otwarte i lokalne"
+      opis: "Kwantyzacja, wymagania sprzętowe i prywatność danych przy modelu na własnej maszynie."
+    - nazwa: "Zaawansowane architektury i czytanie publikacji"
+      opis: "MoE, modele multimodalne i dyfuzyjne oraz jak czytać paper, nie kupując hype'u z abstraktu."
+  projekt: "Porównaj prompt, RAG i LoRA na jednym zadaniu: jakość na zestawie testowym, koszt przygotowania i koszt utrzymania w jednej tabeli."

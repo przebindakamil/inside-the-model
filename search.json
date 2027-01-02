@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{% assign materialy = site.pages | where: "layout", "material" | sort: "kolejnosc" %}[{% for m in materialy %}{% unless forloop.first %},{% endunless %}
+{"tytul":{{ m.title | jsonify }},"typ":"material","url":{{ m.url | jsonify }},"opis":{{ m.description | jsonify }},"etap":{{ m.etap | jsonify }},"poziom":{{ m.poziom | jsonify }},"slowa":{{ m.title | append: " " | append: m.description | append: " etap " | append: m.etap | append: " " | append: m.poziom | jsonify }}}{% endfor %}{% for etap in site.data.etapy %}{% if materialy.size > 0 or forloop.index > 1 %},{% endif %}
+{"tytul":{{ "Etap " | append: etap.nr | append: ": " | append: etap.nazwa | jsonify }},"typ":"etap","url":{{ "/sciezka/" | append: etap.slug | append: "/" | jsonify }},"opis":{{ etap.rezultat | jsonify }},"etap":{{ etap.nr | jsonify }},"poziom":{{ etap.poziom | jsonify }},"slowa":{{ etap.nazwa | append: " " | append: etap.rezultat | append: " " | append: etap.poziom | jsonify }}}{% endfor %}{% for post in site.posts %},
+{"tytul":{{ post.title | jsonify }},"typ":"lekcja","url":{{ post.url | jsonify }},"opis":{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 30 | jsonify }},{% capture etap_json %}{% for wpis in site.data.lekcje-sciezka %}{% if wpis.nr == post.lekcja_nr %}{{ wpis.etap | jsonify }}{% endif %}{% endfor %}{% endcapture %}{% capture poziom_json %}{% for wpis in site.data.lekcje-sciezka %}{% if wpis.nr == post.lekcja_nr %}{{ wpis.poziom | jsonify }}{% endif %}{% endfor %}{% endcapture %}"etap":{{ etap_json | strip | default: "null" }},"poziom":{{ poziom_json | strip | default: "null" }},"slowa":{{ post.title | append: " " | append: post.categories.first | append: " lekcja " | append: post.lekcja_nr | jsonify }}}{% endfor %}{% for pojecie in site.data.slowniczek %},
+{"tytul":{{ pojecie.termin | jsonify }},"typ":"pojecie","url":{{ "/slowniczek/#" | append: pojecie.slug | jsonify }},"opis":{{ pojecie.definicja | jsonify }},"etap":null,"poziom":null,"slowa":{{ pojecie.termin | append: " " | append: pojecie.definicja | jsonify }}}{% endfor %}
+]

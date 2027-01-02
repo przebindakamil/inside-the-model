@@ -1,0 +1,118 @@
+---
+layout: default
+---
+{% assign materialy = site.pages | where: "layout", "material" | sort: "kolejnosc" %}
+<script type="application/json" id="materialy-json">[{% for m in materialy %}{% unless forloop.first %},{% endunless %}{"url":{{ m.url | jsonify }},"etap":{{ m.etap | jsonify }},"kolejnosc":{{ m.kolejnosc | jsonify }},"tytul":{{ m.title | jsonify }}}{% endfor %}]</script>
+
+{% for etap in site.data.etapy %}{% if etap.nr == page.etap_nr %}
+<nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Start</a></li>
+    <li><a href="{{ '/sciezka/' | relative_url }}">Ścieżka nauki</a></li>
+    <li aria-current="page">Etap {{ etap.nr }}</li>
+  </ol>
+</nav>
+
+<section class="hero hero-maly">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <p class="eyebrow">// Etap {{ etap.nr }} · {{ etap.poziom | escape }}</p>
+  <h1>{{ etap.nazwa | escape }}</h1>
+  <p class="lead">{{ etap.rezultat | escape }}</p>
+  <p class="etap-meta-duza">
+    <span class="status-chip status-{{ etap.status }}">{% if etap.status == 'gotowy' %}gotowy{% else %}w przygotowaniu{% endif %}</span>
+    <span>Poziom: {{ etap.poziom | escape }}</span>
+    <span>Czas: {{ etap.czas | escape }}</span>
+  </p>
+  <div class="intro">{{ content }}</div>
+  <div class="postep postep-duzy" data-etap-postep="{{ etap.nr }}">
+    <div class="postep-tor" data-postep-tor role="progressbar" aria-label="Postęp etapu {{ etap.nr }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="postep-pasek" data-postep-pasek></span>
+    </div>
+    <span class="postep-tekst" data-postep-tekst></span>
+  </div>
+</section>
+
+<section aria-labelledby="moduly-naglowek">
+  <div class="section-head">
+    <h2 id="moduly-naglowek">Plan modułów</h2>
+    {% if etap.status == 'w-przygotowaniu' %}<p>Ten etap jest w przygotowaniu: poniżej plan modułów i pogłębienia z laboratorium, które możesz czytać już teraz.</p>{% endif %}
+  </div>
+  <ol class="moduly">
+  {% for modul in etap.moduly %}
+    <li class="modul">
+      <span class="modul-nr" aria-hidden="true">{{ forloop.index }}</span>
+      <div>
+        <h3>{{ modul.nazwa | escape }}</h3>
+        <p>{{ modul.opis | escape }}</p>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+
+<section aria-labelledby="materialy-naglowek">
+  <div class="section-head">
+    <h2 id="materialy-naglowek">Materiały etapu</h2>
+    <p>Odhaczaj ukończone — postęp zapisuje się lokalnie w przeglądarce.</p>
+  </div>
+  {% assign etapy_materialow = materialy | map: "etap" %}
+  {% if etapy_materialow contains etap.nr %}
+  <ol class="materialy-lista">
+  {% for m in materialy %}{% if m.etap == etap.nr %}
+    <li class="material-wiersz" data-material-row>
+      <label class="material-check">
+        <input type="checkbox" data-material-id="{{ m.url }}" data-material-etap="{{ m.etap }}" data-material-kolejnosc="{{ m.kolejnosc }}" data-material-tytul="{{ m.title | escape }}" aria-label="Oznacz jako ukończone: {{ m.title | escape }}">
+        <span class="material-check-box" aria-hidden="true"></span>
+      </label>
+      <a class="material-link" href="{{ m.url | relative_url }}">
+        <span class="material-tytul">{{ m.title | escape }}</span>
+        {% if m.description %}<span class="material-opis">{{ m.description | escape }}</span>{% endif %}
+        <span class="material-meta">{% if m.poziom %}{{ m.poziom | escape }}{% endif %}{% if m.czas_min %} · ok. {{ m.czas_min }} min{% endif %}</span>
+      </a>
+    </li>
+  {% endif %}{% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty-msg">Materiały tego etapu są w przygotowaniu. Zacznij od pogłębień poniżej albo wróć do <a href="{{ '/sciezka/etap-0-orientacja/' | relative_url }}">Etapu 0</a>.</p>
+  {% endif %}
+</section>
+
+<section class="projekt" aria-labelledby="projekt-naglowek">
+  <p class="eyebrow">// Projekt kontrolny</p>
+  <h2 id="projekt-naglowek">Zakończ etap praktyką</h2>
+  <p>{{ etap.projekt | escape }}</p>
+</section>
+
+<section aria-labelledby="poglebienia-naglowek">
+  <div class="section-head">
+    <h2 id="poglebienia-naglowek">Pogłębienia z laboratorium</h2>
+    <p>Codzienne lekcje przypisane do tego etapu — techniczne rozwinięcia modułów.</p>
+  </div>
+  {% assign etapy_lekcji = site.data.lekcje-sciezka | map: "etap" %}
+  {% if etapy_lekcji contains etap.nr %}
+  <ul class="related-list">
+  {% for wpis in site.data.lekcje-sciezka %}{% if wpis.etap == etap.nr %}
+    {% for post in site.posts %}{% if post.lekcja_nr == wpis.nr %}
+    <li><a class="file-row" href="{{ post.url | relative_url }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}">
+      <span class="card-top"><span class="card-nr" aria-hidden="true">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}</span><span class="etap-oznaczenie">{{ wpis.poziom | escape }}</span></span>
+      <span class="file-title">{{ post.title | escape }}</span>
+      <span class="file-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time></span>
+    </a></li>
+    {% endif %}{% endfor %}
+  {% endif %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-msg">Do tego etapu nie przypisano jeszcze codziennych lekcji. Zajrzyj do <a href="{{ '/codzienne-lekcje/' | relative_url }}">laboratorium</a>.</p>
+  {% endif %}
+</section>
+
+<nav class="lesson-nav" aria-label="Nawigacja między etapami">
+  {% assign poprzedni_nr = etap.nr | minus: 1 %}{% assign nastepny_nr = etap.nr | plus: 1 %}
+  {% for inny in site.data.etapy %}{% if inny.nr == poprzedni_nr %}
+  <a class="lesson-nav-link" rel="prev" href="{{ '/sciezka/' | append: inny.slug | append: '/' | relative_url }}"><span class="lesson-nav-dir">← Etap {{ inny.nr }}</span><span class="lesson-nav-title">{{ inny.nazwa | escape }}</span></a>
+  {% endif %}{% endfor %}
+  {% for inny in site.data.etapy %}{% if inny.nr == nastepny_nr %}
+  <a class="lesson-nav-link lesson-nav-next" rel="next" href="{{ '/sciezka/' | append: inny.slug | append: '/' | relative_url }}"><span class="lesson-nav-dir">Etap {{ inny.nr }} →</span><span class="lesson-nav-title">{{ inny.nazwa | escape }}</span></a>
+  {% endif %}{% endfor %}
+</nav>
+{% endif %}{% endfor %}

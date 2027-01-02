@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign materialy = site.pages | where: "layout", "material" | sort: "kolejnosc" %}
+<script type="application/json" id="materialy-json">[{% for m in materialy %}{% unless forloop.first %},{% endunless %}{"url":{{ m.url | jsonify }},"etap":{{ m.etap | jsonify }},"kolejnosc":{{ m.kolejnosc | jsonify }},"tytul":{{ m.title | jsonify }}}{% endfor %}]</script>
+
+<nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Start</a></li>
+    <li aria-current="page">Ścieżka nauki</li>
+  </ol>
+</nav>
+
+<section class="hero hero-maly">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <p class="eyebrow">// Program krok po kroku</p>
+  <h1>Ścieżka nauki</h1>
+  <p class="lead">Kanoniczny program od podstaw: osiem etapów, każdy z praktycznym rezultatem i projektem kontrolnym. Etapy 0–1 są gotowe, kolejne powstają w tej kolejności.</p>
+  <div class="intro">{{ content }}</div>
+  <div class="postep postep-duzy" data-postep-calkowity>
+    <div class="postep-tor" data-postep-tor role="progressbar" aria-label="Postęp całej ścieżki" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="postep-pasek" data-postep-pasek></span>
+    </div>
+    <span class="postep-tekst" data-postep-tekst></span>
+  </div>
+  <p class="postep-info">Postęp zapisuje się wyłącznie lokalnie w tej przeglądarce (localStorage) — bez konta i bez śledzenia. Możesz go wyeksportować do pliku, zaimportować na innym urządzeniu albo wyczyścić.</p>
+  <div class="btn-row postep-akcje">
+    <button class="btn" type="button" data-eksport-postep>Eksportuj postęp (JSON)</button>
+    <label class="btn btn-plik">Importuj postęp<input type="file" accept="application/json,.json" data-import-postep></label>
+    <button class="btn btn-niebezpieczny" type="button" data-reset-postep>Resetuj postęp</button>
+  </div>
+  <p class="filter-status" data-postep-status aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="etapy-naglowek">
+  <div class="section-head">
+    <h2 id="etapy-naglowek">Etapy 0–7</h2>
+    <p>Idź po kolei albo wejdź tam, gdzie jesteś. Pogłębienia z laboratorium znajdziesz na stronie każdego etapu.</p>
+  </div>
+  <ol class="etapy-lista etapy-lista-pelna">
+  {% for etap in site.data.etapy %}
+    <li class="etap-karta{% if etap.status == 'w-przygotowaniu' %} etap-w-przygotowaniu{% endif %}">
+      <a class="etap-link" href="{{ '/sciezka/' | append: etap.slug | append: '/' | relative_url }}">
+        <span class="etap-top">
+          <span class="etap-nr">Etap {{ etap.nr }}</span>
+          <span class="status-chip status-{{ etap.status }}">{% if etap.status == 'gotowy' %}gotowy{% else %}w przygotowaniu{% endif %}</span>
+        </span>
+        <span class="etap-nazwa">{{ etap.nazwa | escape }}</span>
+        <span class="etap-rezultat">{{ etap.rezultat | escape }}</span>
+        <span class="etap-meta">{{ etap.poziom | escape }} · {{ etap.czas | escape }} · {{ etap.moduly.size }} modułów</span>
+      </a>
+      <div class="postep" data-etap-postep="{{ etap.nr }}">
+        <div class="postep-tor" data-postep-tor role="progressbar" aria-label="Postęp etapu {{ etap.nr }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="postep-pasek" data-postep-pasek></span>
+        </div>
+        <span class="postep-tekst" data-postep-tekst></span>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+</section>

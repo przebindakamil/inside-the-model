@@ -1,5 +1,5 @@
 title: Inside the Model
-description: Codzienne lekcje o technicznym działaniu AI — architektura modeli, wnioskowanie, embeddingi, agenci, trening i ewaluacja.
+description: Platforma nauki o AI po polsku — ścieżka od podstaw po agentów, ewaluację i produkcję oraz laboratorium codziennych lekcji o technicznym działaniu modeli.
 lang: pl
 url: "https://przebindakamil.github.io"
 baseurl: "/inside-the-model"
@@ -7,3 +7,5 @@ permalink: /:title/
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+feed:
+  posts_limit: 50

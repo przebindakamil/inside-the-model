@@ -1,0 +1,63 @@
+---
+layout: default
+---
+<section class="hero hero-maly">
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <p class="eyebrow">// Laboratorium</p>
+  <h1>Codzienne lekcje</h1>
+  <p class="lead">Techniczne pogłębienia: jeden mechanizm dziennie, wyjaśniony od środka, z eksperymentem do wykonania samemu i pułapką pojęciową na końcu. Każda lekcja jest podpięta pod etap ścieżki nauki.</p>
+  <div class="intro">{{ content }}</div>
+  <dl class="hero-stats">
+    <div class="stat"><dt>Lekcji</dt><dd>{{ site.posts.size }}</dd></div>
+    <div class="stat"><dt>Kategorii</dt><dd>{{ site.categories.size }}</dd></div>
+    <div class="stat"><dt>Nowa lekcja</dt><dd><span class="grad-text">codziennie</span></dd></div>
+  </dl>
+</section>
+
+<section id="lekcje" aria-labelledby="wszystkie-lekcje">
+  <div class="section-head">
+    <h2 id="wszystkie-lekcje">Wszystkie lekcje</h2>
+    <p>Od najnowszej. Szukaj po temacie, kategorii, poziomie albo numerze. Szukasz w całej platformie? Użyj <a href="{{ '/szukaj/' | relative_url }}">wyszukiwarki globalnej</a> (skrót <kbd>/</kbd>).</p>
+  </div>
+  <div class="toolbar" role="search">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="szukaj-lekcji" type="search" placeholder="Szukaj: np. embeddingi, ewaluacja, 09…" autocomplete="off" aria-label="Szukaj lekcji">
+    </div>
+    <select id="kategoria" aria-label="Kategoria">
+      <option value="">Wszystkie kategorie</option>
+      {% assign cats = site.categories | sort %}
+      {% for cat in cats %}<option value="{{ cat[0] | downcase | escape }}">{{ cat[0] | escape }}</option>{% endfor %}
+    </select>
+    <select id="poziom" aria-label="Poziom">
+      <option value="">Wszystkie poziomy</option>
+      <option value="Podstawy">Podstawy</option>
+      <option value="Średniozaawansowany">Średniozaawansowany</option>
+      <option value="Zaawansowany">Zaawansowany</option>
+    </select>
+  </div>
+  <ul class="chips" aria-label="Filtr kategorii">
+    <li><button class="chip" type="button" data-filter="" aria-pressed="true">Wszystkie</button></li>
+    {% for cat in cats %}<li><button class="chip" type="button" data-filter="{{ cat[0] | downcase | escape }}" aria-pressed="false">{{ cat[0] | escape }}</button></li>{% endfor %}
+  </ul>
+  <p class="filter-status" id="filter-status" aria-live="polite"></p>
+  <ul class="lesson-grid" id="lista-lekcji">
+  {% for post in site.posts %}
+    <li class="file-row" data-title="{{ post.title | downcase | escape }}" data-category="{{ post.categories | join: ', ' | downcase | escape }}" data-nr="{{ post.lekcja_nr }}" data-poziom="{% for wpis in site.data.lekcje-sciezka %}{% if wpis.nr == post.lekcja_nr %}{{ wpis.poziom | escape }}{% endif %}{% endfor %}" data-etap="{% for wpis in site.data.lekcje-sciezka %}{% if wpis.nr == post.lekcja_nr %}{{ wpis.etap }}{% endif %}{% endfor %}">
+      <a class="card-link" href="{{ post.url | relative_url }}">
+        <span class="card-top">
+          <span class="card-nr" aria-hidden="true">{% if post.lekcja_nr < 10 %}0{% endif %}{{ post.lekcja_nr }}</span>
+          <span class="cat-chip" data-category="{{ post.categories | join: ', ' | downcase | escape }}">{{ post.categories | join: ", " | escape }}</span>
+        </span>
+        <span class="card-title">{{ post.title | escape }}</span>
+        {% assign zajawka = post.description | default: post.excerpt | strip_html | normalize_whitespace | strip %}
+        <span class="card-excerpt">{{ zajawka | truncatewords: 22 | escape }}</span>
+        {% assign post_words = post.content | number_of_words %}
+        <span class="card-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d.%m.%Y" }}</time><span>ok. {{ post_words | divided_by: 180 | plus: 1 }} min</span>{% for wpis in site.data.lekcje-sciezka %}{% if wpis.nr == post.lekcja_nr %}<span>{{ wpis.poziom | escape }}</span><span class="etap-oznaczenie">Ścieżka: Etap {{ wpis.etap }}</span>{% endif %}{% endfor %}</span>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+  <p class="empty-msg" id="brak-wynikow" hidden>Brak lekcji pasujących do wyszukiwania. Zmień zapytanie, kategorię lub poziom.</p>
+</section>
+<script src="{{ '/assets/js/lekcje.js' | relative_url | append: '?v=20270102b' }}" defer></script>

@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{% assign materialy = site.pages | where: "layout", "material" | sort: "kolejnosc" %}
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Start</a></li>
+    <li><a href="{{ '/sciezka/' | relative_url }}">Ścieżka nauki</a></li>
+    {% for etap in site.data.etapy %}{% if etap.nr == page.etap %}
+    <li><a href="{{ '/sciezka/' | append: etap.slug | append: '/' | relative_url }}">Etap {{ etap.nr }}: {{ etap.nazwa | escape }}</a></li>
+    {% endif %}{% endfor %}
+    <li aria-current="page">{{ page.title | escape }}</li>
+  </ol>
+</nav>
+<div class="lesson-layout">
+  <article class="lesson">
+    <header class="lesson-head">
+      {% for etap in site.data.etapy %}{% if etap.nr == page.etap %}
+      <a class="cat-chip etap-chip-link" href="{{ '/sciezka/' | append: etap.slug | append: '/' | relative_url }}">Etap {{ etap.nr }} · {{ etap.nazwa | escape }}</a>
+      {% endif %}{% endfor %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.description %}<p class="material-lead">{{ page.description | escape }}</p>{% endif %}
+      <p class="lesson-meta">
+        {% if page.poziom %}<span>Poziom: <b>{{ page.poziom | escape }}</b></span>{% endif %}
+        {% if page.czas_min %}<span>ok. {{ page.czas_min }} min</span>{% endif %}
+        {% if page.prerekwizyty %}<span>Prerekwizyty: {{ page.prerekwizyty | escape }}</span>{% endif %}
+      </p>
+    </header>
+    <details class="toc-mobile" id="toc-mobile" hidden>
+      <summary>Spis treści</summary>
+      <ul class="toc-list"></ul>
+    </details>
+    {{ content }}
+
+    {% if page.quiz %}
+    <section class="quiz" data-quiz data-quiz-material="{{ page.url }}" aria-labelledby="quiz-naglowek">
+      <p class="eyebrow">// Sprawdź się</p>
+      <h2 id="quiz-naglowek">Quiz</h2>
+      <p class="quiz-intro">Odpowiedz na wszystkie pytania i sprawdź wynik. Komplet poprawnych odpowiedzi oznacza materiał jako ukończony.</p>
+      {% for pytanie in page.quiz %}
+      {% assign nr_pytania = forloop.index %}
+      <fieldset class="quiz-pytanie" data-quiz-pytanie data-poprawna="{{ pytanie.poprawna }}">
+        <legend><span class="quiz-nr">{{ nr_pytania }}.</span> {{ pytanie.pytanie | escape }}</legend>
+        {% for odpowiedz in pytanie.odpowiedzi %}
+        <label class="quiz-odpowiedz">
+          <input type="radio" name="quiz-{{ nr_pytania }}" value="{{ forloop.index0 }}">
+          <span>{{ odpowiedz | escape }}</span>
+        </label>
+        {% endfor %}
+        <p class="quiz-status" data-quiz-status aria-live="polite"></p>
+        {% if pytanie.wyjasnienie %}<p class="quiz-wyjasnienie" data-quiz-wyjasnienie hidden><b>Wyjaśnienie:</b> {{ pytanie.wyjasnienie | escape }}</p>{% endif %}
+      </fieldset>
+      {% endfor %}
+      <p class="btn-row"><button class="btn btn-primary" type="button" data-quiz-sprawdz>Sprawdź odpowiedzi</button></p>
+      <p class="quiz-wynik" data-quiz-wynik aria-live="polite" hidden></p>
+    </section>
+    {% endif %}
+
+    <section class="ukonczenie" aria-labelledby="ukonczenie-naglowek">
+      <h2 id="ukonczenie-naglowek" class="sr-only">Ukończenie materiału</h2>
+      <button class="btn btn-primary" type="button" data-material-toggle data-material-id="{{ page.url }}" data-material-etap="{{ page.etap }}" data-material-kolejnosc="{{ page.kolejnosc }}" data-material-tytul="{{ page.title | escape }}" aria-pressed="false">Oznacz jako ukończone</button>
+      {% for etap in site.data.etapy %}{% if etap.nr == page.etap %}
+      <a class="btn" href="{{ '/sciezka/' | append: etap.slug | append: '/' | relative_url }}">Wróć do Etapu {{ etap.nr }}</a>
+      {% endif %}{% endfor %}
+      <p class="postep-info">Postęp zapisuje się tylko w tej przeglądarce — bez konta i bez śledzenia.</p>
+    </section>
+  </article>
+  <aside>
+    <nav class="toc" id="toc" aria-label="Spis treści" hidden>
+      <p class="toc-title">Spis treści</p>
+      <ul class="toc-list"></ul>
+    </nav>
+  </aside>
+</div>
+<nav class="lesson-nav" aria-label="Nawigacja między materiałami">
+  {% assign poprzednia_kolejnosc = page.kolejnosc | minus: 1 %}{% assign nastepna_kolejnosc = page.kolejnosc | plus: 1 %}
+  {% for m in materialy %}{% if m.kolejnosc == poprzednia_kolejnosc %}
+  <a class="lesson-nav-link" rel="prev" href="{{ m.url | relative_url }}"><span class="lesson-nav-dir">← Poprzedni materiał · Etap {{ m.etap }}</span><span class="lesson-nav-title">{{ m.title | escape }}</span></a>
+  {% endif %}{% endfor %}
+  {% for m in materialy %}{% if m.kolejnosc == nastepna_kolejnosc %}
+  <a class="lesson-nav-link lesson-nav-next" rel="next" href="{{ m.url | relative_url }}"><span class="lesson-nav-dir">Następny materiał · Etap {{ m.etap }} →</span><span class="lesson-nav-title">{{ m.title | escape }}</span></a>
+  {% endif %}{% endfor %}
+</nav>
